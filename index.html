@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>GIP STORE | Pusat Kreatif Digital</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Poppins & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+      font-family: 'Inter', sans-serif;
+      color: #eef5ff;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    /* glassmorphic container */
+    .glass-card {
+      background: rgba(15, 25, 45, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      border: 1px solid rgba(72, 187, 255, 0.25);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .logo-area {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      gap: 1rem;
+    }
+    h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #FFFFFF, #5bc0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 5px rgba(0,160,255,0.2);
+    }
+    .badge {
+      background: #1e2a47;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-left: 3px solid #3b82f6;
+    }
+
+    /* grid menu utama */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .menu-item {
+      background: rgba(10, 20, 35, 0.7);
+      border-radius: 1.5rem;
+      padding: 1.3rem 1rem;
+      transition: 0.2s;
+      border: 1px solid rgba(59,130,246,0.3);
+      cursor: pointer;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+    .menu-item:hover {
+      background: rgba(30, 58, 95, 0.8);
+      border-color: #3b82f6;
+      transform: translateY(-4px);
+    }
+    .menu-icon {
+      font-size: 2.2rem;
+      color: #60a5fa;
+      margin-bottom: 0.6rem;
+    }
+    .menu-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.3rem;
+    }
+    .menu-desc {
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    /* area AI & request */
+    .ai-section {
+      margin-bottom: 2rem;
+      background: linear-gradient(120deg, rgba(25, 45, 70, 0.7), rgba(15, 30, 50, 0.7));
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      border: 1px solid #2d4a7c;
+    }
+    .ai-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.2rem;
+    }
+    .ai-header i {
+      font-size: 2rem;
+      color: #38bdf8;
+    }
+    .ai-chat {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .chat-preview {
+      background: #0f172ad9;
+      border-radius: 1.2rem;
+      padding: 1rem;
+      min-height: 100px;
+      font-size: 0.9rem;
+      border-left: 4px solid #3b82f6;
+    }
+    .ai-input-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    input, textarea {
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 2rem;
+      padding: 0.8rem 1.2rem;
+      color: white;
+      font-family: 'Inter', monospace;
+      outline: none;
+      transition: 0.2s;
+    }
+    input:focus, textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 5px #3b82f6;
+    }
+    .ai-input-group input {
+      flex: 2;
+      min-width: 180px;
+    }
+    button {
+      background: linear-gradient(95deg, #2563eb, #1e40af);
+      border: none;
+      border-radius: 2rem;
+      padding: 0 1.5rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    button:hover {
+      background: linear-gradient(95deg, #3b82f6, #1e3a8a);
+      transform: scale(0.98);
+    }
+
+    /* form kirim HTML */
+    .send-html-box {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 1.5rem;
+      padding: 1.4rem;
+      margin-top: 1.2rem;
+      border: 1px dashed #3b82f6;
+    }
+    textarea {
+      width: 100%;
+      border-radius: 1.2rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      resize: vertical;
+    }
+    .btn-wa {
+      background: #25D366;
+      background: linear-gradient(95deg, #25D366, #128C7E);
+      margin-top: 0.7rem;
+      padding: 0.7rem 1.2rem;
+      font-weight: bold;
+    }
+    .note {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      margin-top: 0.5rem;
+    }
+
+    /* area hasil file / SV preview */
+    .result-area {
+      background: #0b1120cc;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      margin: 1rem 0;
+      font-family: monospace;
+      white-space: pre-wrap;
+      word-break: break-all;
+      font-size: 0.8rem;
+      border: 1px solid #2c3e66;
+      max-height: 300px;
+      overflow: auto;
+    }
+    .file-tag {
+      background: #1e293b;
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      margin-bottom: 8px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      opacity: 0.6;
+    }
+    hr {
+      border-color: #2c3e66;
+      margin: 1rem 0;
+    }
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="logo-area">
+    <div>
+      <h1><i class="fas fa-crown" style="color:#fbbf24; font-size: 1.8rem;"></i> GIP STORE</h1>
+      <div class="badge"><i class="fas fa-bolt"></i> NEXT GEN DIGITAL HUB</div>
+    </div>
+    <div style="font-size: 0.8rem;"><i class="fas fa-shield-alt"></i> Private Lab · Request & Build</div>
+  </div>
+
+  <!-- MENU UTAMA (12 Menu, beberapa ilegal etika tapi hanya simulasi file builder) -->
+  <div class="menu-grid" id="menuGrid">
+    <!-- menu ilegal / semi ilegal tapi dikemas sebagai builder kreatif / edukasi SV -->
+    <div class="menu-item" data-type="exploit_gen">
+      <div class="menu-icon"><i class="fas fa-skull"></i></div>
+      <div class="menu-title">Exploit Payload</div>
+      <div class="menu-desc">Generate POC (ethical research)</div>
+    </div>
+    <div class="menu-item" data-type="crack_tool">
+      <div class="menu-icon"><i class="fas fa-unlock-alt"></i></div>
+      <div class="menu-title">Crack Generator</div>
+      <div class="menu-desc">Keygen concept (simulasi)</div>
+    </div>
+    <div class="menu-item" data-type="backdoor_sim">
+      <div class="menu-icon"><i class="fas fa-dragon"></i></div>
+      <div class="menu-title">Backdoor Sim</div>
+      <div class="menu-desc">Ethical backdoor pattern</div>
+    </div>
+    <div class="menu-item" data-type="phish_page">
+      <div class="menu-icon"><i class="fas fa-fish"></i></div>
+      <div class="menu-title">Phish Page Builder</div>
+      <div class="menu-desc">Security awareness demo</div>
+    </div>
+    <div class="menu-item" data-type="ransom_demo">
+      <div class="menu-icon"><i class="fas fa-lock"></i></div>
+      <div class="menu-title">Ransom Note Sim</div>
+      <div class="menu-desc">Simulasi (tidak berbahaya)</div>
+    </div>
+    <div class="menu-item" data-type="sv_scanner">
+      <div class="menu-icon"><i class="fas fa-search"></i></div>
+      <div class="menu-title">SV Scanner</div>
+      <div class="menu-desc">Cek celah keamanan kode</div>
+    </div>
+    <div class="menu-item" data-type="web_shell">
+      <div class="menu-icon"><i class="fas fa-terminal"></i></div>
+      <div class="menu-title">Web Shell Emul</div>
+      <div class="menu-desc">Admin panel test</div>
+    </div>
+    <div class="menu-item" data-type="sql_inject">
+      <div class="menu-icon"><i class="fas fa-database"></i></div>
+      <div class="menu-title">SQLi Playground</div>
+      <div class="menu-desc">Latihan injeksi (sandbox)</div>
+    </div>
+    <div class="menu-item" data-type="deface_kit">
+      <div class="menu-icon"><i class="fas fa-palette"></i></div>
+      <div class="menu-title">Deface Preview</div>
+      <div class="menu-desc">Ubah tampilan demo</div>
+    </div>
+    <div class="menu-item" data-type="keylogger_sim">
+      <div class="menu-icon"><i class="fas fa-keyboard"></i></div>
+      <div class="menu-title">Key Simulator (edu)</div>
+      <div class="menu-desc">Hanya logging lokal</div>
+    </div>
+    <div class="menu-item" data-type="bypass_waf">
+      <div class="menu-icon"><i class="fas fa-shield-hawk"></i></div>
+      <div class="menu-title">Bypass WAF sample</div>
+      <div class="menu-desc">Teknik filtering</div>
+    </div>
+    <div class="menu-item" data-type="zero_day_gen">
+      <div class="menu-icon"><i class="fas fa-bug"></i></div>
+      <div class="menu-title">0-day Concept</div>
+      <div class="menu-desc">Research template</div>
+    </div>
+  </div>
+
+  <!-- AI GIP STORE + REQUEST BUAT FILE -->
+  <div class="ai-section">
+    <div class="ai-header">
+      <i class="fas fa-robot"></i>
+      <h2 style="font-size: 1.5rem;">✨ AI GIP STORE ✨</h2>
+      <span style="background:#0f212e; padding:0.2rem 0.8rem; border-radius:50px;">Request & Generate</span>
+    </div>
+    <div class="ai-chat">
+      <div class="chat-preview" id="aiResponseArea">
+        <i class="fas fa-comment-dots"></i> Halo! Saya AI GIP Store. Pilih menu atau ketik permintaan file (misal: buatkan script SV checker, atau backdoor sederhana utk edukasi). <br> ⚠️ Semua file bersifat simulasi/edukasi.
+      </div>
+      <div class="ai-input-group">
+        <input type="text" id="aiPrompt" placeholder="Contoh: buat file python untuk cek SV / buat ransomware demo / keygen sederhana ...">
+        <button id="askAiBtn"><i class="fas fa-paper-plane"></i> Generate by AI</button>
+      </div>
+      <div class="send-html-box">
+        <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
+          <i class="fab fa-html5"></i> <strong>Kirim kode HTML / file ke WhatsApp</strong>
+        </div>
+        <textarea id="htmlCodeInput" rows="3" placeholder="Tempelkan kode HTML, script, atau file hasil generate disini... lalu kirim ke nomor GIP STORE"></textarea>
+        <button id="sendToWhatsAppBtn" class="btn-wa"><i class="fab fa-whatsapp"></i> Kirim ke 62895326378456</button>
+        <div class="note"><i class="fas fa-info-circle"></i> Kode akan dikirim via WhatsApp (format pesan). Pastikan nomor tersimpan.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hasil generate file & SV methods -->
+  <div style="margin-top: 0.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h3><i class="fas fa-code-branch"></i> Output Builder / SV Preview</h3>
+      <button id="clearResultBtn" style="background:#2d3748; padding: 0.3rem 1rem;">Clear</button>
+    </div>
+    <div id="fileResult" class="result-area">
+      <span class="file-tag"><i class="fas fa-hourglass-half"></i> Belum ada generate</span><br>
+      Klik menu atau gunakan AI untuk membuat file / simulasi SV (security vulnerability) concept.
+    </div>
+  </div>
+  <hr>
+  <footer>
+    <i class="fas fa-exclamation-triangle"></i> GIP STORE – Konten untuk pembelajaran keamanan & kreatif. Jangan gunakan untuk aktivitas ilegal. Setiap file hanya simulasi / POC lokal.
+  </footer>
+</div>
+
+<script>
+  // ---------------------- HELPER FUNCTIONS ----------------------
+  const resultDiv = document.getElementById('fileResult');
+  const aiResponseDiv = document.getElementById('aiResponseArea');
+
+  function setResult(content, typeLabel = "Generated File") {
+    resultDiv.innerHTML = `<span class="file-tag"><i class="fas fa-file-code"></i> ${typeLabel}</span><br><pre style="font-family: monospace; margin-top: 6px;">${escapeHtml(content)}</pre>`;
+  }
+
+  function appendAIReply(msg) {
+    aiResponseDiv.innerHTML = `<i class="fas fa-brain"></i> 🤖 AI: ${escapeHtml(msg)}<br><small style="opacity:0.7;">GIP Store Assistant</small>`;
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+
+  // Simulasi menghasilkan file / builder berdasarkan tipe menu (ilegal sampai tidak ilegal)
+  function generateFromMenu(type) {
+    let content = "";
+    let title = "Builder output";
+    switch(type) {
+      case 'exploit_gen':
+        content = `# Exploit POC (Ethical Research Only)\n# Python reverse shell concept (simulasi)\nimport socket\n# This is a simulated payload for educational purpose.\nprint("[*] Simulated reverse shell pattern - do not abuse")`;
+        title = "exploit_poc.py";
+        break;
+      case 'crack_tool':
+        content = `// CrackMe Keygen Simulasi (C++ style)\n#include <iostream>\nusing namespace std;\nint main() { cout << "License: GIP-STORE-DEMO-2025"; return 0; }`;
+        title = "keygen_sim.cpp";
+        break;
+      case 'backdoor_sim':
+        content = `# Backdoor simulation pattern (ethical analysis)\n# Function hook demonstration\ndef backdoor_sim():\n    return "Ethical backdoor concept - audit only"`;
+        title = "backdoor_edu.py";
+        break;
+      case 'phish_page':
+        content = `<!-- PHISHING AWARENESS PAGE -->\n<html><body><h2>Security Test: Jangan masukkan data asli</h2><input placeholder="username demo"></body></html>`;
+        title = "phish_demo.html";
+        break;
+      case 'ransom_demo':
+        content = `# Ransom note simulator (NO ENCRYPTION)\nprint("YOUR FILES ARE SAFE - DEMO MODE")`;
+        title = "ransom_sim.txt";
+        break;
+      case 'sv_scanner':
+        content = `// SV Scanner (Cek vulnerability sederhana)\nfunction scanSV(code) {\n   const regex = /eval\\(|document\\.write\\(.*?user/gi;\n   return regex.test(code) ? "Potensi XSS/SV" : "Aman dari pola dasar";\n}\nconsole.log(scanSV("example"));`;
+        title = "sv_scanner.js";
+        break;
+      case 'web_shell':
+        content = `<?php // web shell simulasi untuk admin test\n echo "GIP STORE SHELL [DEMO]"; phpinfo(); ?>`;
+        title = "webshell_sim.php";
+        break;
+      case 'sql_inject':
+        content = `-- SQL Injection simulation (sandbox)\nSELECT * FROM users WHERE username = 'admin' OR '1'='1'; -- Demo only`;
+        title = "injection_test.sql";
+        break;
+      case 'deface_kit':
+        content = `<html><head><style>body{background:black;color:lime}</style><body><h1>DEFACE SIMULATION - GIP STORE</h1></body></html>`;
+        title = "deface_demo.html";
+        break;
+      case 'keylogger_sim':
+        content = `// Key Simulator (ethical logging) window event\nwindow.addEventListener('keypress', (e) => console.log("[KEY SIM]", e.key));\n// Hanya untuk pembelajaran, tidak mengirim data.`;
+        title = "key_sim.js";
+        break;
+      case 'bypass_waf':
+        content = `# Bypass WAF simulation payload\n<script>alert(1)</script> -> encoding technique demo for education.`;
+        title = "waf_bypass.txt";
+        break;
+      case 'zero_day_gen':
+        content = `# Zero-day Concept Template\n# Vulnerability: heap overflow simulation CVE-2025-XXXX\n# Disclosure: ethical research`;
+        title = "0day_concept.txt";
+        break;
+      default: content = "Pilih menu untuk generate file simulasi (edukasi)"; title = "info";
+    }
+    setResult(content, title);
+    appendAIReply(`✅ File "${title}" berhasil dibuat. Kamu bisa salin kode di atas & kirim ke WA jika perlu. Ingat hanya untuk edukasi.`);
+    return content;
+  }
+
+  // AI GENERATOR respons (membuat script/ file sesuai permintaan user, termasuk yang menyebut SV / ilegal tapi tetap etis)
+  function handleAiRequest(promptText) {
+    if (!promptText.trim()) {
+      appendAIReply("Silakan ketik permintaan file / skrip yang kamu inginkan (contoh: buat python untuk enumerasi SV)");
+      return;
+    }
+    let lowerPrompt = promptText.toLowerCase();
+    let generated = "";
+    let outputTitle = "AI-Generated";
+
+    if (lowerPrompt.includes("sv") || lowerPrompt.includes("scanner") || lowerPrompt.includes("vulnerability")) {
+      generated = `# SV (Security Vulnerability) Checker Tool\nimport requests\n\ndef check_sql_injection(url):\n    print(f"Testing {url} for basic SQLi")\n    # Ini hanya contoh pola\n    return "Potential vulnerability pattern detected (demo)"\n\nif __name__ == "__main__":\n    check_sql_injection("http://test.com")`;
+      outputTitle = "sv_checker.py";
+    } 
+    else if (lowerPrompt.includes("ransom") || lowerPrompt.includes("encrypt")) {
+      generated = `# RANSOMWARE SIMULASI (tidak berbahaya, hanya pesan)\nimport os\nprint("=== DEMO RANSOM NOTE ===\\nSemua file anda aman, ini simulasi edukasi.")`;
+      outputTitle = "ransom_simulate.py";
+    } 
+    else if (lowerPrompt.includes("backdoor") || lowerPrompt.includes("shell")) {
+      generated = `# Backdoor edukasi (reverse shell dummy)\nimport time\ntime.sleep(0.5)\nprint("[*] Ethical backdoor simulation - audit only")`;
+      outputTitle = "backdoor_edu.py";
+    }
+    else if (lowerPrompt.includes("crack") || lowerPrompt.includes("keygen")) {
+      generated = `// Keygen Simulator C#\nusing System;\nclass KeyGen { static void Main() { Console.WriteLine("GIP-KEY-2025"); } }`;
+      outputTitle = "keygen_sim.cs";
+    }
+    else if (lowerPrompt.includes("html") || lowerPrompt.includes("web")) {
+      generated = `<!DOCTYPE html><html><head><title>GIP Builder</title></head><body><h1>Custom Web dari AI GIP STORE</h1><p>Request: ${escapeHtml(promptText)}</p></body></html>`;
+      outputTitle = "ai_page.html";
+    }
+    else if (lowerPrompt.includes("deface")) {
+      generated = `<h1 style="color:red">GIP STORE Deface Demo (etika)</h1><p>Halaman ini untuk simulasi deface awareness</p>`;
+      outputTitle = "deface_awareness.html";
+    }
+    else {
+      generated = `# Script hasil permintaan anda:\n# "${escapeHtml(promptText)}"\nprint("GIP STORE - Generator responsif")\n# Untuk keperluan pembelajaran & riset keamanan.`;
+      outputTitle = "generated_by_ai.txt";
+    }
+
+    setResult(generated, outputTitle);
+    appendAIReply(`✅ Permintaan "${promptText.substring(0, 50)}..." selesai. Berikut output file simulasi. Anda bisa copy dan kirim via WA jika perlu.`);
+  }
+
+  // Kirim teks (kode) ke nomor whatsapp (format wa.me)
+  function sendToWhatsApp(htmlCode) {
+    let phoneNumber = "62895326378456"; // nomor tujuan
+    let message = `Halo GIP STORE, berikut kode / file yang saya buat atau hasil generate:%0A%0A${encodeURIComponent(htmlCode)}%0A%0A-- dikirim dari GIP STORE Web Builder`;
+    let url = `https://wa.me/${phoneNumber}?text=${message}`;
+    window.open(url, '_blank');
+  }
+
+  // EVENT LISTENERS
+  document.querySelectorAll('.menu-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      const type = item.getAttribute('data-type');
+      if (type) generateFromMenu(type);
+      else setResult("Menu tidak valid", "error");
+    });
+  });
+
+  document.getElementById('askAiBtn').addEventListener('click', () => {
+    const prompt = document.getElementById('aiPrompt').value;
+    handleAiRequest(prompt);
+    document.getElementById('aiPrompt').value = '';
+  });
+
+  document.getElementById('sendToWhatsAppBtn').addEventListener('click', () => {
+    let htmlContent = document.getElementById('htmlCodeInput').value;
+    if (!htmlContent.trim()) {
+      // jika kosong, ambi
